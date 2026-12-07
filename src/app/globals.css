@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-base: #120810;
+  --bg-glass: rgba(28, 12, 24, 0.58);
+  --bg-glass-strong: rgba(34, 15, 29, 0.78);
+  --bg-glass-subtle: rgba(255, 182, 213, 0.06);
+  --border-glass: rgba(255, 175, 210, 0.18);
+  --border-glass-strong: rgba(255, 140, 195, 0.34);
+  --text-primary: #fdf2f8;
+  --text-secondary: #e2b8cf;
+  --text-muted: #a97b96;
+  --accent-pink: #ff66b2;
+  --accent-rose: #fb7185;
+  --accent-lavender: #c084fc;
+  --shadow-glass: 0 24px 60px rgba(8, 2, 10, 0.55), inset 0 1px 0 rgba(255, 220, 238, 0.14);
+}
+
+[data-theme="light"] {
+  --bg-base: #fff5f9;
+  --bg-glass: rgba(255, 255, 255, 0.62);
+  --bg-glass-strong: rgba(255, 247, 251, 0.84);
+  --bg-glass-subtle: rgba(236, 72, 153, 0.06);
+  --border-glass: rgba(244, 114, 182, 0.25);
+  --border-glass-strong: rgba(236, 72, 153, 0.42);
+  --text-primary: #3b0d24;
+  --text-secondary: #6d2849;
+  --text-muted: #9d5c7c;
+  --accent-pink: #ec4899;
+  --accent-rose: #f43f5e;
+  --accent-lavender: #a855f7;
+  --shadow-glass: 0 20px 50px rgba(190, 24, 93, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.glass-window {
+  background: var(--bg-glass);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-panel {
+  background: var(--bg-glass-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+}
+
+.glass-modal {
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid var(--border-glass-strong);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Pink laser scan overlay */
+@keyframes laserScan {
+  0% {
+    top: -6%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 102%;
+    opacity: 0;
+  }
+}
+
+.animate-laser-scan {
+  animation: laserScan 1.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 114, 182, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 114, 182, 0.48);
+}
+
+/* Monaco Editor issue decorations */
+.monaco-issue-critical {
+  background: rgba(244, 63, 94, 0.14);
+  border-bottom: 2px wavy #fb7185;
+}
+
+.monaco-issue-high {
+  background: rgba(249, 115, 22, 0.12);
+  border-bottom: 2px wavy #fb923c;
+}
+
+.monaco-issue-medium {
+  background: rgba(236, 72, 153, 0.11);
+  border-bottom: 2px wavy #f472b6;
+}
+
+.monaco-issue-low {
+  background: rgba(192, 132, 252, 0.10);
+  border-bottom: 2px dotted #c084fc;
+}
+
+.monaco-gutter-critical::before,
+.monaco-gutter-high::before,
+.monaco-gutter-medium::before,
+.monaco-gutter-low::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  margin-left: 5px;
+  margin-top: 5px;
+}
+
+.monaco-gutter-critical::before {
+  background: #fb7185;
+  box-shadow: 0 0 8px #fb7185;
+}
+
+.monaco-gutter-high::before {
+  background: #fb923c;
+  box-shadow: 0 0 6px #fb923c;
+}
+
+.monaco-gutter-medium::before {
+  background: #f472b6;
+  box-shadow: 0 0 6px #f472b6;
+}
+
+.monaco-gutter-low::before {
+  background: #c084fc;
+}
+
+@keyframes monacoPulse {
+  0% {
+    background-color: rgba(255, 102, 178, 0.42);
+  }
+  100% {
+    background-color: rgba(255, 102, 178, 0.08);
+  }
+}
+
+.monaco-pulse-highlight {
+  animation: monacoPulse 1.4s ease-out forwards;
+  border-left: 3px solid #ff66b2;
+}
+
+/* Force Monaco editor transparent background */
+.monaco-transparent .monaco-editor,
+.monaco-transparent .monaco-editor-background,
+.monaco-transparent .monaco-editor .margin,
+.monaco-transparent .monaco-editor .inputarea.ime-input {
+  background-color: transparent !important;
+}
