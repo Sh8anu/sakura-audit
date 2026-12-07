@@ -69,7 +69,7 @@ export function PromptInspectorModal({
                 <span className="glass-panel rounded-full px-3 py-1 font-medium text-[var(--text-secondary)]">
                   Model:{' '}
                   <code className="text-pink-300">
-                    {metadata?.model ?? 'gemini-2.5-flash'}
+                    {metadata?.model ?? 'gemini-3.5-flash-lite'}
                   </code>
                 </span>
                 <span className="glass-panel rounded-full px-3 py-1 font-medium text-[var(--text-secondary)]">
