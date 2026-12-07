@@ -91,6 +91,15 @@ const analysisResponseSchema = {
   required: ['summary', 'issues', 'complexity', 'improvedCode'],
 };
 
+function normalizeApiKey(raw: string | undefined | null): string {
+  if (!raw) return '';
+  let cleaned = raw.trim();
+  if (cleaned.startsWith('GEMINI_API_KEY=')) {
+    cleaned = cleaned.slice('GEMINI_API_KEY='.length).trim();
+  }
+  return cleaned.replace(/^["']|["']$/g, '').trim();
+}
+
 function sanitizeIssues(rawIssues: unknown[], sourceLines: string[]): CodeIssue[] {
   const maxLine = Math.max(1, sourceLines.length);
 
@@ -146,8 +155,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const byokKey = request.headers.get('x-gemini-api-key')?.trim();
-    const apiKey = byokKey || process.env.GEMINI_API_KEY?.trim();
+    const byokKey = normalizeApiKey(request.headers.get('x-gemini-api-key'));
+    const apiKey = byokKey || normalizeApiKey(process.env.GEMINI_API_KEY);
 
     if (!apiKey) {
       return NextResponse.json(
@@ -179,17 +188,36 @@ export async function POST(request: NextRequest) {
       .filter(Boolean)
       .join('\n');
 
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model,
-      contents: userPrompt,
-      config: {
-        systemInstruction,
-        responseMimeType: 'application/json',
-        responseSchema: analysisResponseSchema,
-        temperature: 0.1,
-      },
-    });
+    const forceVertex = process.env.GEMINI_USE_VERTEXAI === 'true';
+    const requestConfig = {
+      systemInstruction,
+      responseMimeType: 'application/json',
+      responseSchema: analysisResponseSchema,
+      temperature: 0.1,
+    };
+
+    const runGenerate = async (vertexai: boolean) => {
+      const client = vertexai
+        ? new GoogleGenAI({ vertexai: true, apiKey })
+        : new GoogleGenAI({ apiKey });
+      return client.models.generateContent({
+        model,
+        contents: userPrompt,
+        config: requestConfig,
+      });
+    };
+
+    let response;
+    try {
+      response = await runGenerate(forceVertex);
+    } catch (firstErr) {
+      const msg = firstErr instanceof Error ? firstErr.message : '';
+      if (!forceVertex && apiKey.startsWith('AQ.') && msg.includes('ACCESS_TOKEN_TYPE_UNSUPPORTED')) {
+        response = await runGenerate(true);
+      } else {
+        throw firstErr;
+      }
+    }
 
     const rawText = response.text;
     if (!rawText) {
