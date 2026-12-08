@@ -88,7 +88,12 @@ function ScoreRing({
 
   return (
     <div className="relative flex flex-col items-center justify-center">
-      <svg className="h-28 w-28 -rotate-90" viewBox="0 0 104 104">
+      <svg
+        className="h-28 w-28 -rotate-90"
+        viewBox="0 0 104 104"
+        role="img"
+        aria-label={`Overall quality score ${score} out of 100`}
+      >
         <circle
           cx="52"
           cy="52"
@@ -167,7 +172,7 @@ export function AnalysisPanel({
       </div>
 
       {/* Body */}
-      <div className="min-h-0 flex-1 overflow-y-auto p-4">
+      <div className="min-h-0 flex-1 overflow-y-auto p-4" aria-live="polite">
         {error && (
           <div className="mb-3 rounded-2xl border border-rose-400/40 bg-rose-500/15 p-3 text-xs text-rose-200">
             <p className="font-semibold">Analysis Error</p>

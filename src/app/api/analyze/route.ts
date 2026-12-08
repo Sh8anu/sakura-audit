@@ -17,6 +17,8 @@ import {
   SupportedLanguage,
 } from '@/types/analysis';
 
+const MAX_CODE_CHARS = 50_000;
+
 const VALID_LANGUAGES: SupportedLanguage[] = [
   'python',
   'javascript',
@@ -152,6 +154,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: 'Please provide source code to analyze.' },
         { status: 400 }
+      );
+    }
+
+    if (code.length > MAX_CODE_CHARS) {
+      return NextResponse.json(
+        {
+          error: `Source code exceeds the ${MAX_CODE_CHARS.toLocaleString()} character limit.`,
+        },
+        { status: 413 }
       );
     }
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Eye, X } from 'lucide-react';
 import {
@@ -28,6 +29,15 @@ export function PromptInspectorModal({
     metadata?.personaInstructions ?? activePersona.instructions;
   const rubric = metadata?.scoringRubric ?? SCORING_RUBRIC;
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -39,6 +49,9 @@ export function PromptInspectorModal({
           onClick={onClose}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prompt-inspector-title"
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -49,7 +62,10 @@ export function PromptInspectorModal({
             <div className="flex items-center justify-between border-b border-[var(--border-glass)] px-5 py-3.5">
               <div className="flex items-center gap-2">
                 <Eye className="h-4 w-4 text-pink-400" />
-                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                <h2
+                  id="prompt-inspector-title"
+                  className="text-sm font-semibold text-[var(--text-primary)]"
+                >
                   Prompt Inspector &amp; Deterministic Rubric
                 </h2>
               </div>

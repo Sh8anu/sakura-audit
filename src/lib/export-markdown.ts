@@ -1,4 +1,4 @@
-import { AnalysisResult } from '@/types/analysis';
+import type { AnalysisResult } from '../types/analysis';
 
 export function buildAuditMarkdown(
   result: AnalysisResult,

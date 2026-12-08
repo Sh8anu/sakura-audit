@@ -56,6 +56,8 @@ export function TopMenuBar({
             <button
               key={key}
               type="button"
+              role="radio"
+              aria-checked={active}
               onClick={() => onPersonaChange(key)}
               className={`relative z-10 cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 ${
                 active

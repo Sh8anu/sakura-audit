@@ -1,10 +1,10 @@
-import {
+import type {
   CodeIssue,
   IssueSeverity,
   PromptInspectorMetadata,
   ReviewerPersona,
   SubScores,
-} from '@/types/analysis';
+} from '../types/analysis';
 
 export const PERSONA_CONFIG: Record<
   ReviewerPersona,

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { KeyRound, ShieldCheck, Trash2, X } from 'lucide-react';
 
@@ -18,6 +18,15 @@ export function SettingsModal({
   onSaveKey,
 }: SettingsModalProps) {
   const [draft, setDraft] = useState(apiKey);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   const handleSave = () => {
     onSaveKey(draft.trim());
@@ -41,6 +50,9 @@ export function SettingsModal({
           onClick={onClose}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="settings-modal-title"
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -50,7 +62,10 @@ export function SettingsModal({
             <div className="flex items-center justify-between border-b border-[var(--border-glass)] px-5 py-3.5">
               <div className="flex items-center gap-2">
                 <KeyRound className="h-4 w-4 text-pink-400" />
-                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                <h2
+                  id="settings-modal-title"
+                  className="text-sm font-semibold text-[var(--text-primary)]"
+                >
                   Settings — Optional BYOK Key
                 </h2>
               </div>

@@ -66,6 +66,7 @@ export function FloatingDock({
               key={item.id}
               type="button"
               disabled={item.disabled}
+              aria-current={item.active ? 'page' : undefined}
               onClick={item.onClick}
               whileHover={item.disabled ? undefined : { scale: 1.24, y: -6 }}
               whileTap={item.disabled ? undefined : { scale: 0.96 }}

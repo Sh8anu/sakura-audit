@@ -1,4 +1,4 @@
-import { DemoPreset } from '@/types/analysis';
+import type { DemoPreset } from '../types/analysis';
 
 export const DEMO_PRESETS: DemoPreset[] = [
   {
